@@ -1,0 +1,16 @@
+{
+  "name": "linux-do-tree",
+  "version": "2.0.9",
+  "description": "树形评论支持深层回复和去重，楼层定位按需展开并保留相邻评论。支持头像旁切换、全宽布局、通知定位、共享分页、跨标签阅读进度和长代码折叠",
+  "type": "module",
+  "author": "Codex",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node scripts/build.mjs && node --check dist/LINUX-DO-Tree.user.js && node --test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
