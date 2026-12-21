@@ -40,6 +40,13 @@ pnpm test        # 运行 node --test 单元测试与回归测试
 pnpm run check   # 依次执行打包、语法检查与全部测试
 ```
 
-## 版本管理
+## 版本管理与发布
 
 版本号统一在 `package.json` 的 `version` 字段维护。执行 `pnpm run build` 时，`scripts/build.mjs` 会同步写入产出脚本顶部的 `@version` 元数据以及运行时的 `runtime.version`（`__VERSION__`）。
+
+### GitHub Actions 自动发布
+
+仓库已配置 GitHub Actions（`.github/workflows/ci.yml` 与 `.github/workflows/release.yml`）：
+
+- 推送到 `main` 或发起 PR 时，自动运行 `pnpm run check`。
+- 推送与 `package.json` 版本号一致的标签（如 `git tag v2.0.9 && git push origin v2.0.9`），或在 GitHub Actions 页面手动触发 `Release` 工作流，会自动执行构建校验并在对应 GitHub Release 中附上打包产物 `LINUX-DO-Tree.user.js`。
